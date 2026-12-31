@@ -1,3 +1,7 @@
+## Cảnh báo tốc độ 2.9.1-vn.7
+
+- Dùng trực tiếp ảnh biển P.127–60 Việt Nam cho biểu tượng ứng dụng.
+
 ## Cảnh báo tốc độ 2.9.1-vn.6
 
 - Chỉnh nét số 6, số 0, khoảng cách giữa hai số và độ dày viền đỏ của biểu tượng theo mẫu biển P.127 Việt Nam.

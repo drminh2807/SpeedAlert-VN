@@ -1,12 +1,5 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path
-        android:fillColor="#F00A0A"
-        android:fillType="evenOdd"
-        android:pathData="M54,21.5a32.5,32.5 0,1 0,0 65.0a32.5,32.5 0,1 0,0 -65.0Z M54,30.785a23.215,23.215 0,1 0,0 46.43a23.215,23.215 0,1 0,0 -46.43Z" />
-    <path
-        android:fillColor="#000000"
-        android:fillType="evenOdd"
-        android:pathData="M46.5,41 H50.65 L46.34,51.85 C50.03,50.82 51.99,53.86 51.99,56.98 V61.51 a5.5,5.5 0,0 1,-11,0 V57.06 Q40.99,55.4 41.66,53.75 Z M44.670,56.61 a1.82,1.82 0,0 1,3.64,0 V61.51 a1.82,1.82 0,0 1,-3.64,0 Z M56.020,46.49 a5.49,5.49 0,0 1,10.98,0 V61.51 a5.49,5.49 0,0 1,-10.98,0 Z M59.690,46.49 a1.82,1.82 0,0 1,3.64,0 V61.51 a1.82,1.82 0,0 1,-3.64,0 Z" />
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full P.127-60 image, centered inside the adaptive icon safe area. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@mipmap/ic_launcher_original"
+    android:inset="20%" />
