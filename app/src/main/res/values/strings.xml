@@ -344,4 +344,8 @@
     <string name="goong_delete">Delete key</string>
     <string name="goong_failed">Cannot update secure storage</string>
     <string name="goong_invalid">Enter a key without spaces</string>
+    <string name="precise_required">Precise location needed. Tap Start to grant access.</string>
+    <string name="precise_title">Allow precise location</string>
+    <string name="precise_explanation">SpeedAlert VN needs precise location to identify the road and measure speed. Select Precise and While using the app in Location permissions.</string>
+    <string name="location_settings">App settings</string>
 </resources>

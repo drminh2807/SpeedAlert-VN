@@ -11,7 +11,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.os.PowerManager
+import android.Manifest.permission.*
+import androidx.activity.result.contract.ActivityResultContracts
 import android.provider.Settings
 import android.widget.Button
 import android.widget.ImageButton
@@ -63,9 +64,23 @@ class MainActivity : AppCompatActivity() {
     private var awaitingInstallSourcePermission = false
     private var autoStartServiceStarted = false
 
-    private val LOCATION_REQUEST = 1001
-    private val BACKGROUND_LOCATION_REQUEST = 1002
-    private val NOTIFICATION_REQUEST = 2001
+    private enum class StartAction { DRIVE, RECORD }
+    private var pendingStart: StartAction? = null
+    private val permissionPrefs by lazy { getSharedPreferences("permission_flow", MODE_PRIVATE) }
+    private var overlayOffered = false
+
+    private val locationRequest = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) {
+        if (!hasPreciseLocation()) {
+            pendingStart = null
+            showLocationStatus()
+        }
+        // onResume continues only after the system permission sheet has closed.
+    }
+    private val notificationRequest = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { /* Optional. Continue on resume even if denied. */ }
 
     private var gpsRecordingReceiverRegistered = false
 
@@ -84,6 +99,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        pendingStart = savedInstanceState?.getString("pendingStart")?.let { StartAction.valueOf(it) }
         pendingUpdateVersion = savedInstanceState?.getString(STATE_PENDING_UPDATE_VERSION)
         awaitingInstallSourcePermission =
             savedInstanceState?.getBoolean(STATE_AWAITING_INSTALL_SOURCE_PERMISSION) ?: false
@@ -117,31 +133,15 @@ class MainActivity : AppCompatActivity() {
         // ---------------------------------------------------------
         // BUTTONS
         // ---------------------------------------------------------
-        btnStart.setOnClickListener {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                startForegroundService(Intent(this, DrivingService::class.java))
-            } else {
-                startService(Intent(this, DrivingService::class.java))
-            }
-        }
-
+        btnStart.setOnClickListener { startWithLocation(StartAction.DRIVE) }
         btnStop.setOnClickListener {
+            pendingStart = null
             stopService(Intent(this, DrivingService::class.java))
         }
-
-
-        btnStartGpsRecording.setOnClickListener {
-            val intent = Intent(this, DrivingService::class.java).apply {
-                action = DrivingService.ACTION_START_GPS_RECORDING
-            }
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                startForegroundService(intent)
-            } else {
-                startService(intent)
-            }
-        }
+        btnStartGpsRecording.setOnClickListener { startWithLocation(StartAction.RECORD) }
 
         btnStopGpsRecording.setOnClickListener {
+            if (!hasPreciseLocation()) return@setOnClickListener
             val intent = Intent(this, DrivingService::class.java).apply {
                 action = DrivingService.ACTION_STOP_GPS_RECORDING
             }
@@ -211,13 +211,8 @@ class MainActivity : AppCompatActivity() {
 
 
         // ---------------------------------------------------------
-        // PERMISSIONS
+        // Service status
         // ---------------------------------------------------------
-        requestNotificationPermission()
-        checkLocationPermission()
-        checkBackgroundLocationPermission()
-        requestBatteryOptimizationExemption()
-
         registerReceiver(speedReceiver, IntentFilter("xyz.hvdw.speedalert.vn.SPEED_UPDATE"))
 
         val gpsRecordingFilter = IntentFilter(
@@ -242,9 +237,6 @@ class MainActivity : AppCompatActivity() {
         updateCheckHandler.postDelayed(periodicUpdateCheck, UPDATE_CHECK_INTERVAL_MS)
 
         // ---------------------------------------------------------
-        // AUTO-START + MINIMIZE
-        // ---------------------------------------------------------
-        maybeAutoStartService()
     // End of onCreate()
     }
 
@@ -302,12 +294,6 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
-        // Overlay permission check only — NO auto-start here
-        if (!Settings.canDrawOverlays(this)) {
-            txtStatus.text = getString(R.string.overlay_permission_missing)
-            requestOverlayPermission()
-        }
-
         restoreGpsRecordingStatus()
         if (awaitingInstallSourcePermission) {
             awaitingInstallSourcePermission = false
@@ -325,11 +311,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         cleanupCompletedUpdateInstall()
-        maybeShowChangelogPrompt()
-        maybeAutoStartService()
+        continueSetup()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString("pendingStart", pendingStart?.name)
         outState.putString(STATE_PENDING_UPDATE_VERSION, pendingUpdateVersion)
         outState.putBoolean(
             STATE_AWAITING_INSTALL_SOURCE_PERMISSION,
@@ -361,27 +347,8 @@ class MainActivity : AppCompatActivity() {
 
         if (!autoStart) return
 
-        // A location foreground service can start from the visible activity with foreground location access.
-        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED) return
-
-        // request external storage for non head unit devices
-        if (checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE)
-            != PackageManager.PERMISSION_GRANTED) {
-
-            requestPermissions(
-                arrayOf(android.Manifest.permission.READ_EXTERNAL_STORAGE),
-                3001
-            )
-        }
-
-
-        // Start the service
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            startForegroundService(Intent(this, DrivingService::class.java))
-        } else {
-            startService(Intent(this, DrivingService::class.java))
-        }
+        if (!hasPreciseLocation()) return
+        startForegroundService(Intent(this, DrivingService::class.java))
         autoStartServiceStarted = true
 
         // Minimize if user enabled it
@@ -482,72 +449,85 @@ class MainActivity : AppCompatActivity() {
     // ---------------------------------------------------------
     // PERMISSIONS
     // ---------------------------------------------------------
-    private fun checkLocationPermission() {
-        if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
-            != PackageManager.PERMISSION_GRANTED) {
+    private fun granted(permission: String) =
+        checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
-            requestPermissions(
-                arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
-                LOCATION_REQUEST
-            )
-        }
+    private fun hasPreciseLocation() = granted(ACCESS_FINE_LOCATION)
+
+    private fun showLocationStatus() {
+        txtSpeed.text = "--"
+        txtLimit.text = "--"
+        txtStatus.setText(R.string.precise_required)
     }
 
-    private fun checkBackgroundLocationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (checkSelfPermission(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION)
-                != PackageManager.PERMISSION_GRANTED) {
+    private fun requestLocation() {
+        permissionPrefs.edit().putBoolean("locationAsked", true).apply()
+        locationRequest.launch(arrayOf(ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION))
+    }
 
-                requestPermissions(
-                    arrayOf(android.Manifest.permission.ACCESS_BACKGROUND_LOCATION),
-                    BACKGROUND_LOCATION_REQUEST
-                )
+    private fun startWithLocation(action: StartAction) {
+        pendingStart = action
+        if (hasPreciseLocation()) {
+            overlayOffered = false
+            continueSetup()
+            return
+        }
+        showLocationStatus()
+        val retry = shouldShowRequestPermissionRationale(ACCESS_FINE_LOCATION) ||
+            !permissionPrefs.getBoolean("locationAsked", false)
+        AlertDialog.Builder(this)
+            .setTitle(R.string.precise_title)
+            .setMessage(R.string.precise_explanation)
+            .setPositiveButton(if (retry) R.string.dialog_grant else R.string.location_settings) { _, _ ->
+                if (retry) requestLocation()
+                else startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:$packageName")))
             }
-        }
+            .setNegativeButton(R.string.dialog_cancel) { _, _ -> pendingStart = null }
+            .setOnCancelListener { pendingStart = null }
+            .show()
     }
 
-    private fun requestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
+    // One system prompt per resume. Never start location tracking from a background callback.
+    private fun continueSetup() {
+        if (!hasPreciseLocation()) {
+            showLocationStatus()
+            pendingStart = null
+            if (!permissionPrefs.getBoolean("locationAsked", false)) requestLocation()
+            return
+        }
+        if (txtStatus.text == getString(R.string.precise_required) ||
+            txtStatus.text == getString(R.string.overlay_permission_missing)) {
+            txtStatus.setText(R.string.gps_waiting)
+        }
+        if (Build.VERSION.SDK_INT >= 33 && !granted(POST_NOTIFICATIONS) &&
+            !permissionPrefs.getBoolean("notificationAsked", false)) {
+            permissionPrefs.edit().putBoolean("notificationAsked", true).apply()
+            notificationRequest.launch(POST_NOTIFICATIONS)
+            return
+        }
 
-                requestPermissions(
-                    arrayOf(android.Manifest.permission.POST_NOTIFICATIONS),
-                    NOTIFICATION_REQUEST
-                )
+        val action = pendingStart
+        pendingStart = null
+        if (action != null) {
+            autoStartServiceStarted = true
+            val intent = Intent(this, DrivingService::class.java)
+            if (action == StartAction.RECORD) intent.action = DrivingService.ACTION_START_GPS_RECORDING
+            startForegroundService(intent)
+        }
+        if (settings.getShowSpeedometer() && !Settings.canDrawOverlays(this)) {
+            txtStatus.setText(R.string.overlay_permission_missing)
+            if (!overlayOffered) {
+                overlayOffered = true
+                requestOverlayPermission()
+                return
             }
+        } else if (action == null) {
+            maybeShowChangelogPrompt()
         }
+        maybeAutoStartService()
     }
 
-    // ---------------------------------------------------------
-    // BATTERY OPTIMIZATION EXEMPTION
-    // ---------------------------------------------------------
-    private fun requestBatteryOptimizationExemption() {
-        val pm = getSystemService(PowerManager::class.java)
-
-        if (!pm.isIgnoringBatteryOptimizations(packageName)) {
-            try {
-                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                intent.data = Uri.parse("package:$packageName")
-                startActivity(intent)
-            } catch (e: Exception) {
-                try {
-                    val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                    startActivity(intent)
-                } catch (e2: Exception) {
-                    Toast.makeText(
-                        this,
-                        "Please disable battery optimization manually",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
-        }
-    }
-
-    // ---------------------------------------------------------
-    // OVERLAY PERMISSION
-    // ---------------------------------------------------------
     private fun requestOverlayPermission() {
         if (Settings.canDrawOverlays(this)) return
 

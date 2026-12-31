@@ -1,6 +1,6 @@
 # SpeedAlert VN
 
-**[Tải APK v2.9.1-vn.2 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.2/SpeedAlert-VN-2.9.1-vn.2.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
+**[Tải APK v2.9.1-vn.3 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.3/SpeedAlert-VN-2.9.1-vn.3.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
 
 SpeedAlert VN hiển thị **giới hạn tốc độ của đoạn đường và tốc độ GPS của xe** trên một biển báo nổi khi bạn dùng ứng dụng dẫn đường. Bạn có thể tra cứu giới hạn tốc độ tại Việt Nam ngay cả khi mất mạng. Dữ liệu đã có trong APK, không cần tải bản đồ hay nhập khóa API.
 
@@ -12,8 +12,8 @@ Số trong vòng tròn là giới hạn theo dữ liệu bản đồ. Số bên 
 
 ## Cài đặt và sử dụng
 
-1. Trên thiết bị Android 8.1 trở lên, mở tệp `SpeedAlert-VN-2.9.1-vn.2.apk` để cài đặt. Nếu tự biên dịch, dùng [APK tạo từ mã nguồn](#biên-dịch-và-kiểm-tra).
-2. Mở **SpeedAlert VN**. Cấp quyền vị trí chính xác, thông báo và hiển thị trên ứng dụng khác khi được hỏi.
+1. Trên thiết bị Android 8.1 trở lên, mở tệp `SpeedAlert-VN-2.9.1-vn.3.apk` để cài đặt. Nếu tự biên dịch, dùng [APK tạo từ mã nguồn](#biên-dịch-và-kiểm-tra).
+2. Mở **SpeedAlert VN**. Chọn **Chính xác → Khi dùng ứng dụng**. Tiếp theo, chọn có cho phép thông báo hay không và cấp quyền **Hiển thị trên ứng dụng khác** để xem biển nổi. Không cần chọn vị trí mọi lúc.
 3. Bấm **Bắt đầu**, chờ điện thoại nhận tín hiệu GPS rồi mở ứng dụng dẫn đường. Trước khi lái xe, kéo biển báo đến vị trí không che chỉ dẫn.
 4. Để tắt cảnh báo, mở lại SpeedAlert VN và bấm **Dừng**.
 
@@ -35,8 +35,9 @@ Nếu Goong không khả dụng, trả về điểm cách vị trí GPS hơn 50 
 
 ## Khi biển báo không hiện hoặc hiển thị sai
 
+- **Đã từ chối vị trí hoặc chỉ cấp vị trí gần đúng** — Bấm **Bắt đầu** để cấp lại quyền. Nếu Android không hỏi lại, vào **Cài đặt → Ứng dụng → SpeedAlert VN → Quyền → Vị trí** và bật vị trí chính xác.
 - **Không thấy biển nổi** — Kiểm tra quyền hiển thị trên ứng dụng khác và bật **Hiện tốc độ nổi** cùng **Hiện biển báo tốc độ** trong cài đặt.
-- **Biển nổi biến mất khi chuyển ứng dụng** — Kiểm tra quyền vị trí khi chạy nền và giới hạn sử dụng pin của SpeedAlert VN.
+- **Biển nổi biến mất khi chuyển ứng dụng** — Kiểm tra quyền vị trí chính xác và giới hạn sử dụng pin của SpeedAlert VN.
 - **Biển xám dù GPS đang hoạt động** — Đoạn đường có thể thiếu dữ liệu tốc độ. Ở Việt Nam, ứng dụng không gọi Overpass hay suy đoán giới hạn từ tốc độ xe.
 - **Giới hạn khác biển báo thực tế** — GPS có thể nhận nhầm đường song hành hoặc cầu vượt. Dữ liệu cũng có thể thiếu biển tạm hoặc quy định theo làn và loại xe. **Luôn tuân theo biển báo tại chỗ.**
 

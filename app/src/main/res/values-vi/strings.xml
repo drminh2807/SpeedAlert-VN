@@ -35,4 +35,8 @@
     <string name="goong_delete">Xóa khóa</string>
     <string name="goong_failed">Không thể cập nhật kho khóa bảo mật</string>
     <string name="goong_invalid">Nhập khóa không chứa khoảng trắng</string>
+    <string name="precise_required">Cần vị trí chính xác. Bấm Bắt đầu để cấp quyền.</string>
+    <string name="precise_title">Cho phép vị trí chính xác</string>
+    <string name="precise_explanation">SpeedAlert VN cần vị trí chính xác để xác định đoạn đường và đo tốc độ. Trong Quyền → Vị trí, chọn Khi dùng ứng dụng và bật Vị trí chính xác.</string>
+    <string name="location_settings">Mở cài đặt</string>
 </resources>

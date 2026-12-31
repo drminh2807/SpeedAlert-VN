@@ -1,3 +1,14 @@
+## SpeedAlert VN 2.9.1-vn.3
+
+- Hỏi quyền vị trí trước thông báo và hiển thị nổi. Chọn **Chính xác → Khi dùng ứng dụng**.
+- Khi chỉ cấp vị trí gần đúng hoặc đã từ chối, bấm **Bắt đầu** hoặc **Ghi hành trình** để cấp lại quyền. Ứng dụng chờ có quyền chính xác mới khởi động dịch vụ.
+- Bỏ yêu cầu vị trí mọi lúc, đọc bộ nhớ ngoài và miễn tối ưu pin khi khởi động.
+
+## SpeedAlert VN 2.9.1-vn.2
+
+- Thêm tùy chọn ưu tiên Goong và bảo vệ khóa bằng Android Keystore.
+- Khi mất GPS, hiển thị `--` và tạm dừng tra cứu.
+
 ## SpeedAlert VN 2.9.1-vn.1
 
 - Tích hợp dữ liệu tốc độ Việt Nam 12/2026 và ưu tiên tra cứu cục bộ.
