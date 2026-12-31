@@ -4,7 +4,6 @@
     <!-- ========================================================= -->
     <!-- App -->
     <!-- ========================================================= -->
-    <string name="app_name">SpeedAlert</string>
 
     <!-- ========================================================= -->
     <!-- Disclaimer -->
@@ -107,7 +106,7 @@
     <!-- Overlay permission dialog -->
     <!-- ========================================================= -->
     <string name="dialog_overlay_title">Permiso de Overlay requerido</string>
-    <string name="dialog_overlay_message">SpeedAlert necesita permiso para mostrar el velocímetro flotante.</string>
+    <string name="dialog_overlay_message">Cảnh báo tốc độ necesita permiso para mostrar el velocímetro flotante.</string>
     <string name="dialog_grant">Conceder</string>
     <string name="dialog_cancel">Cancelar</string>
 
@@ -122,7 +121,7 @@
     1. Ve a Configuración de fábrica
     2. Introduce la contraseña: 3368 o 8888
     3. Busca "Permisos de aplicaciones" o "Aplicaciones Overlay"
-    4. Activa el overlay para SpeedAlert
+    4. Activa el overlay para Cảnh báo tốc độ
 
     Si los overlays siguen sin funcionar, reinicia la unidad.
     ]]></string>
@@ -169,10 +168,10 @@
     <!-- ========================================================= -->
     <!-- Service Notification -->
     <!-- ========================================================= -->
-    <string name="notif_channel_name">Servicio SpeedAlert</string>
-    <string name="notif_channel_description">Mantiene SpeedAlert activo mientras conduces</string>
+    <string name="notif_channel_name">Servicio Cảnh báo tốc độ</string>
+    <string name="notif_channel_description">Mantiene Cảnh báo tốc độ activo mientras conduces</string>
 
-    <string name="notif_service_running_title">SpeedAlert en ejecución</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ en ejecución</string>
     <string name="notif_service_running_text">Monitorizando velocidad y límites…</string>
 
 
@@ -198,7 +197,7 @@
     <string name="mph_info_title">Sobre km/h y mph</string>
 
     <string name="mph_info_message">
-    SpeedAlert puede convertir tanto la velocidad GPS como los límites de velocidad.\n\n
+    Cảnh báo tốc độ puede convertir tanto la velocidad GPS como los límites de velocidad.\n\n
     • Si conduces en un país con km/h pero prefieres mph, se convierten ambos valores.\n
     • Si conduces en un país con mph pero prefieres km/h, se convierten ambos valores.\n
     • Si tu preferencia coincide con la unidad del país, no se realiza ninguna conversión.\n\n
@@ -206,10 +205,10 @@
     </string>
 
     <string name="btn_about">Acerca de</string>
-    <string name="about_title">Acerca de SpeedAlert</string>
+    <string name="about_title">Acerca de Cảnh báo tốc độ</string>
     <string name="about_description">Esta aplicación te ayuda a mantenerte dentro de los límites de velocidad usando datos de GPS y de la carretera.</string>
 
-    <string name="start_service_on_open">Iniciar el servicio al abrir SpeedAlert</string>
+    <string name="start_service_on_open">Iniciar el servicio al abrir Cảnh báo tốc độ</string>
 
     <string name="fetch_interval_label">Intervalo de consulta del límite de velocidad</string>
     <string name="min_distance_label">Distancia mínima antes de consultar</string>
@@ -223,12 +222,12 @@
     <string name="minimize_on_start">Minimizar aplicación</string>
 
     <string name="update_available_title">Nueva versión disponible</string>
-    <string name="update_available_message">Hay una versión más reciente (%1$s) disponible.\n\n¿Descargarla e instalarla? Android puede pedirte que permitas a SpeedAlert instalar aplicaciones desde este origen en los ajustes y que después confirmes la instalación.</string>
+    <string name="update_available_message">Hay una versión más reciente (%1$s) disponible.\n\n¿Descargarla e instalarla? Android puede pedirte que permitas a Cảnh báo tốc độ instalar aplicaciones desde este origen en los ajustes y que después confirmes la instalación.</string>
     <string name="update_available_open">Descargar e instalar</string>
     <string name="update_available_cancel">Cancelar</string>
     <string name="update_downloading">Descargando actualización…</string>
     <string name="update_download_failed">No se pudo descargar la actualización o iniciar la instalación. Comprueba tu conexión e inténtalo de nuevo.</string>
-    <string name="update_install_permission_denied">Permite que SpeedAlert instale aplicaciones desde este origen en los ajustes de Android y vuelve a intentarlo.</string>
+    <string name="update_install_permission_denied">Permite que Cảnh báo tốc độ instale aplicaciones desde este origen en los ajustes de Android y vuelve a intentarlo.</string>
     <string name="changelog_prompt_title">¿Mostrar el registro de cambios?</string>
     <string name="changelog_prompt_message">¿Quieres ver el registro de cambios de esta versión?</string>
     <string name="changelog_prompt_yes">Sí</string>
@@ -270,7 +269,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">Descargar bases de datos</a>
 ]]></string>
-   <string name="database_download_warning">No pulses el icono "Downloads" que aparece debajo de &lt;continent&gt;-&lt;YearMonth&gt;. Pulsa en &lt;continent&gt;-&lt;YearMonth&gt; para abrir ese continente y seleccionar los países necesarios. SpeedAlert solo puede instalar los países seleccionados, no el ZIP completo del continente.</string>
+   <string name="database_download_warning">No pulses el icono "Downloads" que aparece debajo de &lt;continent&gt;-&lt;YearMonth&gt;. Pulsa en &lt;continent&gt;-&lt;YearMonth&gt; para abrir ese continente y seleccionar los países necesarios. Cảnh báo tốc độ solo puede instalar los países seleccionados, no el ZIP completo del continente.</string>
     <string name="install_database"><![CDATA[<a href="#">Instalar base de datos</a>]]></string>
     <string name="select_7z_db">Seleccione un archivo de base de datos .7z</string>
     <string name="extraction_failed">La extracción falló</string>
@@ -293,7 +292,7 @@
     <string name="stop_gps_recording">Detener grabación GPS</string>
     <string name="gps_recording_active">Grabación GPS activa</string>
     <string name="gps_recording_stopped">Grabación GPS detenida</string>
-    <string name="start_gps_tracking_on_service_start">Iniciar automáticamente la grabación GPS al iniciar el servicio SpeedAlert</string>
+    <string name="start_gps_tracking_on_service_start">Iniciar automáticamente la grabación GPS al iniciar el servicio Cảnh báo tốc độ</string>
     <string name="gps_recording_points">Puntos GPS: %1$d</string>
     <string name="gps_recording_points_saved">Puntos GPS guardados: %1$d</string>
     <string name="gps_recording_points_initial">Puntos GPS: 0</string>

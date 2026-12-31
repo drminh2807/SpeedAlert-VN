@@ -4,7 +4,6 @@
     <!-- ========================================================= -->
     <!-- App -->
     <!-- ========================================================= -->
-    <string name="app_name">SpeedAlert</string>
 
     <!-- ========================================================= -->
     <!-- Disclaimer -->
@@ -107,7 +106,7 @@
     <!-- Overlay permission dialog -->
     <!-- ========================================================= -->
     <string name="dialog_overlay_title">Требуется разрешение Overlay</string>
-    <string name="dialog_overlay_message">SpeedAlert требует разрешение для отображения плавающего спидометра.</string>
+    <string name="dialog_overlay_message">Cảnh báo tốc độ требует разрешение для отображения плавающего спидометра.</string>
     <string name="dialog_grant">Разрешить</string>
     <string name="dialog_cancel">Отмена</string>
 
@@ -122,7 +121,7 @@
     1. Перейдите в заводские настройки
     2. Введите пароль "3368" или "8888"
     3. Найдите "Разрешения приложений" или "Overlay‑приложения"
-    4. Включите Overlay для SpeedAlert
+    4. Включите Overlay для Cảnh báo tốc độ
 
     Если наложения всё ещё не работают, перезагрузите устройство.
     ]]></string>
@@ -169,10 +168,10 @@
     <!-- ========================================================= -->
     <!-- Service Notification -->
     <!-- ========================================================= -->
-    <string name="notif_channel_name">Сервис SpeedAlert</string>
-    <string name="notif_channel_description">Поддерживает работу SpeedAlert во время движения</string>
+    <string name="notif_channel_name">Сервис Cảnh báo tốc độ</string>
+    <string name="notif_channel_description">Поддерживает работу Cảnh báo tốc độ во время движения</string>
 
-    <string name="notif_service_running_title">SpeedAlert работает</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ работает</string>
     <string name="notif_service_running_text">Мониторинг скорости и ограничений…</string>
 
 
@@ -198,7 +197,7 @@
     <string name="mph_info_title">О км/ч и миль/ч</string>
 
     <string name="mph_info_message">
-    SpeedAlert может преобразовывать как скорость GPS, так и ограничения скорости.\n\n
+    Cảnh báo tốc độ может преобразовывать как скорость GPS, так и ограничения скорости.\n\n
     • Если вы едете в стране, где используется км/ч, но предпочитаете миль/ч, оба значения будут преобразованы.\n
     • Если вы едете в стране, где используется миль/ч, но предпочитаете км/ч, оба значения будут преобразованы.\n
     • Если ваш выбор совпадает с единицей измерения страны, преобразование не выполняется.\n\n
@@ -206,10 +205,10 @@
     </string>
 
     <string name="btn_about">О программе</string>
-    <string name="about_title">О SpeedAlert</string>
+    <string name="about_title">О Cảnh báo tốc độ</string>
     <string name="about_description">Это приложение помогает соблюдать ограничения скорости, используя данные GPS и дорожную информацию.</string>
 
-    <string name="start_service_on_open">Запускать сервис при открытии SpeedAlert</string>
+    <string name="start_service_on_open">Запускать сервис при открытии Cảnh báo tốc độ</string>
 
     <string name="fetch_interval_label">Интервал запроса ограничения скорости</string>
     <string name="min_distance_label">Минимальная дистанция перед запросом</string>
@@ -223,12 +222,12 @@
     <string name="minimize_on_start">Свернуть приложение</string>
 
     <string name="update_available_title">Доступна новая версия</string>
-    <string name="update_available_message">Доступна более новая версия (%1$s).\n\nСкачать и установить её? Android может предложить разрешить SpeedAlert устанавливать приложения из этого источника в настройках, а затем подтвердить установку.</string>
+    <string name="update_available_message">Доступна более новая версия (%1$s).\n\nСкачать и установить её? Android может предложить разрешить Cảnh báo tốc độ устанавливать приложения из этого источника в настройках, а затем подтвердить установку.</string>
     <string name="update_available_open">Скачать и установить</string>
     <string name="update_available_cancel">Отмена</string>
     <string name="update_downloading">Загрузка обновления…</string>
     <string name="update_download_failed">Не удалось скачать обновление или запустить установку. Проверьте подключение и повторите попытку.</string>
-    <string name="update_install_permission_denied">Разрешите SpeedAlert устанавливать приложения из этого источника в настройках Android и повторите попытку.</string>
+    <string name="update_install_permission_denied">Разрешите Cảnh báo tốc độ устанавливать приложения из этого источника в настройках Android и повторите попытку.</string>
     <string name="changelog_prompt_title">Показать список изменений?</string>
     <string name="changelog_prompt_message">Хотите посмотреть список изменений этой версии?</string>
     <string name="changelog_prompt_yes">Да</string>
@@ -270,7 +269,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">Скачать базы данных</a>
 ]]></string>
-   <string name="database_download_warning">Не нажимайте значок "Downloads" под &lt;continent&gt;-&lt;YearMonth&gt;. Нажмите на &lt;continent&gt;-&lt;YearMonth&gt;, чтобы открыть континент и выбрать нужные страны. SpeedAlert может установить только выбранные страны, а не ZIP-архив всего континента.</string>
+   <string name="database_download_warning">Не нажимайте значок "Downloads" под &lt;continent&gt;-&lt;YearMonth&gt;. Нажмите на &lt;continent&gt;-&lt;YearMonth&gt;, чтобы открыть континент и выбрать нужные страны. Cảnh báo tốc độ может установить только выбранные страны, а не ZIP-архив всего континента.</string>
     <string name="install_database"><![CDATA[<a href="#">Установить базу данных</a>]]></string>
     <string name="select_7z_db">Выберите файл базы данных .7z</string>
     <string name="extraction_failed">Ошибка извлечения</string>
@@ -293,7 +292,7 @@
     <string name="stop_gps_recording">Остановить запись GPS</string>
     <string name="gps_recording_active">Запись GPS активна</string>
     <string name="gps_recording_stopped">Запись GPS остановлена</string>
-    <string name="start_gps_tracking_on_service_start">Автоматически начинать запись GPS при запуске службы SpeedAlert</string>
+    <string name="start_gps_tracking_on_service_start">Автоматически начинать запись GPS при запуске службы Cảnh báo tốc độ</string>
     <string name="gps_recording_points">Точки GPS: %1$d</string>
     <string name="gps_recording_points_saved">Сохранено точек GPS: %1$d</string>
     <string name="gps_recording_points_initial">Точки GPS: 0</string>

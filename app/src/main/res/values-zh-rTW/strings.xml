@@ -4,7 +4,6 @@
     <!-- ========================================================= -->
     <!-- App -->
     <!-- ========================================================= -->
-    <string name="app_name">SpeedAlert</string>
 
     <!-- ========================================================= -->
     <!-- Disclaimer -->
@@ -106,7 +105,7 @@
     <!-- Overlay permission dialog -->
     <!-- ========================================================= -->
     <string name="dialog_overlay_title">需要浮動視窗權限</string>
-    <string name="dialog_overlay_message">SpeedAlert 需要權限以顯示浮動速度表。</string>
+    <string name="dialog_overlay_message">Cảnh báo tốc độ 需要權限以顯示浮動速度表。</string>
     <string name="dialog_grant">允許</string>
     <string name="dialog_cancel">取消</string>
 
@@ -121,7 +120,7 @@
     1. 進入工廠設定
     2. 輸入密碼：3368 或 8888
     3. 找到「應用程式權限」或「浮動視窗應用」
-    4. 為 SpeedAlert 啟用浮動視窗
+    4. 為 Cảnh báo tốc độ 啟用浮動視窗
 
     若仍無法使用，請重新啟動主機。
     ]]></string>
@@ -168,10 +167,10 @@
     <!-- ========================================================= -->
     <!-- Service Notification -->
     <!-- ========================================================= -->
-    <string name="notif_channel_name">SpeedAlert 服務</string>
-    <string name="notif_channel_description">行駛時保持 SpeedAlert 執行</string>
+    <string name="notif_channel_name">Cảnh báo tốc độ 服務</string>
+    <string name="notif_channel_description">行駛時保持 Cảnh báo tốc độ 執行</string>
 
-    <string name="notif_service_running_title">SpeedAlert 執行中</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ 執行中</string>
     <string name="notif_service_running_text">正在監控速度與速限…</string>
 
     <!-- ========================================================= -->
@@ -195,7 +194,7 @@
 
     <string name="mph_info_title">關於 km/h 與 mph</string>
     <string name="mph_info_message">
-    SpeedAlert 可轉換 GPS 速度與道路速限。\n\n
+    Cảnh báo tốc độ 可轉換 GPS 速度與道路速限。\n\n
     • 若您在 km/h 國家但偏好 mph，兩者皆會轉換。\n
     • 若您在 mph 國家但偏好 km/h，兩者皆會轉換。\n
     • 若偏好與國家單位一致，則不會轉換。\n\n
@@ -203,10 +202,10 @@
     </string>
 
     <string name="btn_about">關於</string>
-    <string name="about_title">關於 SpeedAlert</string>
+    <string name="about_title">關於 Cảnh báo tốc độ</string>
     <string name="about_description">本應用程式透過 GPS 與道路資料協助您遵守速限。</string>
 
-    <string name="start_service_on_open">開啟 SpeedAlert 時啟動服務</string>
+    <string name="start_service_on_open">開啟 Cảnh báo tốc độ 時啟動服務</string>
 
     <string name="fetch_interval_label">速限查詢間隔</string>
     <string name="min_distance_label">查詢前的最小移動距離</string>
@@ -220,12 +219,12 @@
     <string name="minimize_on_start">啟動時最小化應用程式</string>
 
     <string name="update_available_title">有新版本可用</string>
-    <string name="update_available_message">有可用的新版本 (%1$s)。\n\n是否要下載並安裝？Android 可能會要求您在系統設定中允許 SpeedAlert 安裝來自此來源的應用程式，然後確認安裝。</string>
+    <string name="update_available_message">有可用的新版本 (%1$s)。\n\n是否要下載並安裝？Android 可能會要求您在系統設定中允許 Cảnh báo tốc độ 安裝來自此來源的應用程式，然後確認安裝。</string>
     <string name="update_available_open">下載並安裝</string>
     <string name="update_available_cancel">取消</string>
     <string name="update_downloading">正在下載更新…</string>
     <string name="update_download_failed">無法下載更新或啟動安裝。請檢查網路連線後再試。</string>
-    <string name="update_install_permission_denied">請在 Android 設定中允許 SpeedAlert 安裝來自此來源的應用程式，然後再試。</string>
+    <string name="update_install_permission_denied">請在 Android 設定中允許 Cảnh báo tốc độ 安裝來自此來源的應用程式，然後再試。</string>
     <string name="changelog_prompt_title">顯示變更記錄？</string>
     <string name="changelog_prompt_message">要查看此版本的變更記錄嗎？</string>
     <string name="changelog_prompt_yes">是</string>
@@ -266,7 +265,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">下載資料庫</a>
 ]]></string>
-   <string name="database_download_warning">請勿點選 &lt;continent&gt;-&lt;YearMonth&gt; 下方的「Downloads」圖示。請點選 &lt;continent&gt;-&lt;YearMonth&gt; 開啟該洲並選擇需要的國家。SpeedAlert 只能安裝所選國家，無法安裝整個洲的 ZIP 檔案。</string>
+   <string name="database_download_warning">請勿點選 &lt;continent&gt;-&lt;YearMonth&gt; 下方的「Downloads」圖示。請點選 &lt;continent&gt;-&lt;YearMonth&gt; 開啟該洲並選擇需要的國家。Cảnh báo tốc độ 只能安裝所選國家，無法安裝整個洲的 ZIP 檔案。</string>
     <string name="install_database"><![CDATA[<a href="#">安裝資料庫</a>]]></string>
 
     <string name="select_7z_db">請選擇 .7z 資料庫檔案</string>
@@ -290,7 +289,7 @@
     <string name="stop_gps_recording">停止 GPS 記錄</string>
     <string name="gps_recording_active">GPS 正在記錄</string>
     <string name="gps_recording_stopped">GPS 記錄已停止</string>
-    <string name="start_gps_tracking_on_service_start">SpeedAlert 服務啟動時自動開始 GPS 記錄</string>
+    <string name="start_gps_tracking_on_service_start">Cảnh báo tốc độ 服務啟動時自動開始 GPS 記錄</string>
     <string name="gps_recording_points">GPS 點數：%1$d</string>
     <string name="gps_recording_points_saved">已儲存的 GPS 點數：%1$d</string>
     <string name="gps_recording_points_initial">GPS 點數：0</string>

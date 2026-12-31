@@ -1,3 +1,7 @@
+## Cảnh báo tốc độ 2.9.1-vn.4
+
+- Đổi tên hiển thị từ SpeedAlert VN thành **Cảnh báo tốc độ**. Bạn có thể cài đè để giữ dữ liệu và cài đặt.
+
 ## SpeedAlert VN 2.9.1-vn.3
 
 - Hỏi quyền vị trí trước thông báo và hiển thị nổi. Chọn **Chính xác → Khi dùng ứng dụng**.

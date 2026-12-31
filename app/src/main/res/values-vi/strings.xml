@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">SpeedAlert VN</string>
     <string name="speed_value_placeholder">Tốc độ xe  —</string>
     <string name="limit_value_placeholder">Giới hạn  —</string>
     <string name="status_value_placeholder">Đang chờ GPS…</string>
@@ -16,7 +15,7 @@
     <string name="gps_waiting">Đang chờ GPS…</string>
     <string name="btn_more">Tùy chọn</string>
     <string name="dialog_overlay_title">Hiện biển báo nổi</string>
-    <string name="dialog_overlay_message">Cho phép SpeedAlert VN hiển thị trên ứng dụng khác để xem biển báo khi dùng bản đồ.</string>
+    <string name="dialog_overlay_message">Cho phép Cảnh báo tốc độ hiển thị trên ứng dụng khác để xem biển báo khi dùng bản đồ.</string>
     <string name="dialog_grant">Cấp quyền</string>
     <string name="overlay_permission_missing">Cần quyền hiển thị trên ứng dụng khác</string>
     <string name="show_overlay">Hiện tốc độ nổi</string>
@@ -37,6 +36,11 @@
     <string name="goong_invalid">Nhập khóa không chứa khoảng trắng</string>
     <string name="precise_required">Cần vị trí chính xác. Bấm Bắt đầu để cấp quyền.</string>
     <string name="precise_title">Cho phép vị trí chính xác</string>
-    <string name="precise_explanation">SpeedAlert VN cần vị trí chính xác để xác định đoạn đường và đo tốc độ. Trong Quyền → Vị trí, chọn Khi dùng ứng dụng và bật Vị trí chính xác.</string>
+    <string name="precise_explanation">Cảnh báo tốc độ cần vị trí chính xác để xác định đoạn đường và đo tốc độ. Trong Quyền → Vị trí, chọn Khi dùng ứng dụng và bật Vị trí chính xác.</string>
     <string name="location_settings">Mở cài đặt</string>
+    <string name="notif_channel_name">Cảnh báo tốc độ</string>
+    <string name="notif_channel_description">Theo dõi tốc độ khi lái xe</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ đang hoạt động</string>
+    <string name="notif_service_running_text">Đang theo dõi tốc độ xe và giới hạn tốc độ…</string>
+    <string name="about_title">Giới thiệu Cảnh báo tốc độ</string>
 </resources>

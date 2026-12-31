@@ -4,7 +4,6 @@
     <!-- ========================================================= -->
     <!-- App -->
     <!-- ========================================================= -->
-    <string name="app_name">SpeedAlert</string>
 
     <!-- ========================================================= -->
     <!-- Disclaimer -->
@@ -107,7 +106,7 @@
     <!-- Overlay permission dialog -->
     <!-- ========================================================= -->
     <string name="dialog_overlay_title">Permisiune Overlay necesară</string>
-    <string name="dialog_overlay_message">SpeedAlert are nevoie de permisiune pentru a afișa vitezometrul plutitor.</string>
+    <string name="dialog_overlay_message">Cảnh báo tốc độ are nevoie de permisiune pentru a afișa vitezometrul plutitor.</string>
     <string name="dialog_grant">Permite</string>
     <string name="dialog_cancel">Anulează</string>
 
@@ -122,7 +121,7 @@
     1. Accesează Setările din fabrică
     2. Introdu parola "3368" sau "8888"
     3. Caută "Permisiuni aplicații" sau "Aplicații Overlay"
-    4. Activează overlay pentru SpeedAlert
+    4. Activează overlay pentru Cảnh báo tốc độ
 
     Dacă suprapunerile tot nu funcționează, repornește unitatea.
     ]]></string>
@@ -169,10 +168,10 @@
     <!-- ========================================================= -->
     <!-- Service Notification -->
     <!-- ========================================================= -->
-    <string name="notif_channel_name">Serviciu SpeedAlert</string>
-    <string name="notif_channel_description">Menține SpeedAlert activ în timpul condusului</string>
+    <string name="notif_channel_name">Serviciu Cảnh báo tốc độ</string>
+    <string name="notif_channel_description">Menține Cảnh báo tốc độ activ în timpul condusului</string>
 
-    <string name="notif_service_running_title">SpeedAlert rulează</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ rulează</string>
     <string name="notif_service_running_text">Monitorizare viteză și limite…</string>
 
 
@@ -198,7 +197,7 @@
     <string name="mph_info_title">Despre km/h și mph</string>
 
     <string name="mph_info_message">
-    SpeedAlert poate converti atât viteza GPS, cât și limitele de viteză.\n\n
+    Cảnh báo tốc độ poate converti atât viteza GPS, cât și limitele de viteză.\n\n
     • Dacă conduci într-o țară care folosește km/h, dar preferi mph, ambele valori sunt convertite.\n
     • Dacă conduci într-o țară care folosește mph, dar preferi km/h, ambele valori sunt convertite.\n
     • Dacă preferința ta corespunde unității folosite în țară, nu se face nicio conversie.\n\n
@@ -206,10 +205,10 @@
     </string>
 
     <string name="btn_about">Despre</string>
-    <string name="about_title">Despre SpeedAlert</string>
+    <string name="about_title">Despre Cảnh báo tốc độ</string>
     <string name="about_description">Această aplicație te ajută să respecți limitele de viteză folosind date GPS și informații rutiere.</string>
 
-    <string name="start_service_on_open">Pornește serviciul la deschiderea SpeedAlert</string>
+    <string name="start_service_on_open">Pornește serviciul la deschiderea Cảnh báo tốc độ</string>
 
     <string name="fetch_interval_label">Interval de actualizare a limitei de viteză</string>
     <string name="min_distance_label">Distanța minimă înainte de actualizare</string>
@@ -223,12 +222,12 @@
     <string name="minimize_on_start">Minimizează aplicația</string>
 
     <string name="update_available_title">Versiune nouă disponibilă</string>
-    <string name="update_available_message">Este disponibilă o versiune mai nouă (%1$s).\n\nDoriți să o descărcați și să o instalați? Android vă poate solicita să permiteți SpeedAlert să instaleze aplicații din această sursă în setări, apoi să confirmați instalarea.</string>
+    <string name="update_available_message">Este disponibilă o versiune mai nouă (%1$s).\n\nDoriți să o descărcați și să o instalați? Android vă poate solicita să permiteți Cảnh báo tốc độ să instaleze aplicații din această sursă în setări, apoi să confirmați instalarea.</string>
     <string name="update_available_open">Descarcă și instalează</string>
     <string name="update_available_cancel">Anulează</string>
     <string name="update_downloading">Se descarcă actualizarea…</string>
     <string name="update_download_failed">Actualizarea nu a putut fi descărcată sau instalarea nu a putut fi pornită. Verificați conexiunea și încercați din nou.</string>
-    <string name="update_install_permission_denied">Permiteți SpeedAlert să instaleze aplicații din această sursă în setările Android, apoi încercați din nou.</string>
+    <string name="update_install_permission_denied">Permiteți Cảnh báo tốc độ să instaleze aplicații din această sursă în setările Android, apoi încercați din nou.</string>
     <string name="changelog_prompt_title">Afișați jurnalul de modificări?</string>
     <string name="changelog_prompt_message">Doriți să vedeți jurnalul de modificări pentru această versiune?</string>
     <string name="changelog_prompt_yes">Da</string>
@@ -270,7 +269,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">Descărcați bazele de date</a>
 ]]></string>
-   <string name="database_download_warning">Nu apăsați pictograma "Downloads" de sub &lt;continent&gt;-&lt;YearMonth&gt;. Apăsați pe &lt;continent&gt;-&lt;YearMonth&gt; pentru a deschide continentul și a selecta țările dorite. SpeedAlert poate instala doar țările selectate, nu arhiva ZIP a întregului continent.</string>
+   <string name="database_download_warning">Nu apăsați pictograma "Downloads" de sub &lt;continent&gt;-&lt;YearMonth&gt;. Apăsați pe &lt;continent&gt;-&lt;YearMonth&gt; pentru a deschide continentul și a selecta țările dorite. Cảnh báo tốc độ poate instala doar țările selectate, nu arhiva ZIP a întregului continent.</string>
     <string name="install_database"><![CDATA[<a href="#">Instalați baza de date</a>]]></string>
     <string name="select_7z_db">Selectați un fișier de bază de date .7z</string>
     <string name="extraction_failed">Extragerea a eșuat</string>
@@ -293,7 +292,7 @@
     <string name="stop_gps_recording">Oprește înregistrarea GPS</string>
     <string name="gps_recording_active">Înregistrare GPS activă</string>
     <string name="gps_recording_stopped">Înregistrare GPS oprită</string>
-    <string name="start_gps_tracking_on_service_start">Pornește automat înregistrarea GPS la pornirea serviciului SpeedAlert</string>
+    <string name="start_gps_tracking_on_service_start">Pornește automat înregistrarea GPS la pornirea serviciului Cảnh báo tốc độ</string>
     <string name="gps_recording_points">Puncte GPS: %1$d</string>
     <string name="gps_recording_points_saved">Puncte GPS salvate: %1$d</string>
     <string name="gps_recording_points_initial">Puncte GPS: 0</string>

@@ -368,7 +368,7 @@ class MainActivity : AppCompatActivity() {
         val disclaimer = getString(R.string.disclaimer_body)
 
         val message =
-            "SpeedAlert v$version\n" +
+            "${getString(R.string.app_name)} v$version\n" +
             "$author\n\n" +
             "$description\n\n" +
             "$disclaimer_header\n" +
@@ -560,7 +560,7 @@ class MainActivity : AppCompatActivity() {
                         "1. Go to Factory Settings\n" +
                         "2. Enter password: 3368 or 8888\n" +
                         "3. Find 'App permissions' or 'Overlay apps'\n" +
-                        "4. Enable overlay for SpeedAlert\n\n" +
+                        "4. Enable overlay for ${getString(R.string.app_name)}\n\n" +
                         "If overlays still fail, reboot the unit."
             )
             .setPositiveButton("OK", null)
@@ -887,7 +887,7 @@ class MainActivity : AppCompatActivity() {
                 packageInfo.versionName?.removePrefix("v")?.removePrefix("V") != expectedVersion ||
                 apkVersionCode < BuildConfig.VERSION_CODE.toLong()
             ) {
-                throw IOException("The downloaded APK is not a newer SpeedAlert version")
+                throw IOException("The downloaded APK is not a newer ${getString(R.string.app_name)} version")
             }
 
             if (downloadedApk.exists() && !downloadedApk.delete()) {

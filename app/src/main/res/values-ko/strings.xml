@@ -4,7 +4,6 @@
     <!-- ========================================================= -->
     <!-- App -->
     <!-- ========================================================= -->
-    <string name="app_name">SpeedAlert</string>
 
     <!-- ========================================================= -->
     <!-- Disclaimer -->
@@ -106,7 +105,7 @@
     <!-- Overlay permission dialog -->
     <!-- ========================================================= -->
     <string name="dialog_overlay_title">오버레이 권한 필요</string>
-    <string name="dialog_overlay_message">SpeedAlert는 떠 있는 속도계를 표시하기 위해 권한이 필요합니다.</string>
+    <string name="dialog_overlay_message">Cảnh báo tốc độ는 떠 있는 속도계를 표시하기 위해 권한이 필요합니다.</string>
     <string name="dialog_grant">허용</string>
     <string name="dialog_cancel">취소</string>
 
@@ -121,7 +120,7 @@
     1. 공장 설정으로 이동
     2. 비밀번호 입력: 3368 또는 8888
     3. "앱 권한" 또는 "오버레이 앱" 찾기
-    4. SpeedAlert에 오버레이 허용
+    4. Cảnh báo tốc độ에 오버레이 허용
 
     그래도 작동하지 않으면 기기를 재부팅하세요.
     ]]></string>
@@ -168,10 +167,10 @@
     <!-- ========================================================= -->
     <!-- Service Notification -->
     <!-- ========================================================= -->
-    <string name="notif_channel_name">SpeedAlert 서비스</string>
-    <string name="notif_channel_description">주행 중 SpeedAlert를 계속 실행합니다</string>
+    <string name="notif_channel_name">Cảnh báo tốc độ 서비스</string>
+    <string name="notif_channel_description">주행 중 Cảnh báo tốc độ를 계속 실행합니다</string>
 
-    <string name="notif_service_running_title">SpeedAlert 실행 중</string>
+    <string name="notif_service_running_title">Cảnh báo tốc độ 실행 중</string>
     <string name="notif_service_running_text">속도 및 제한 모니터링 중…</string>
 
     <!-- ========================================================= -->
@@ -195,7 +194,7 @@
 
     <string name="mph_info_title">km/h와 mph에 대하여</string>
     <string name="mph_info_message">
-    SpeedAlert는 GPS 속도와 도로 제한 속도를 모두 변환할 수 있습니다.\n\n
+    Cảnh báo tốc độ는 GPS 속도와 도로 제한 속도를 모두 변환할 수 있습니다.\n\n
     • km/h 국가에서 mph를 선호하면 두 값 모두 변환됩니다.\n
     • mph 국가에서 km/h를 선호하면 두 값 모두 변환됩니다.\n
     • 국가 단위와 선호 단위가 같으면 변환되지 않습니다.\n\n
@@ -203,10 +202,10 @@
     </string>
 
     <string name="btn_about">정보</string>
-    <string name="about_title">SpeedAlert 정보</string>
+    <string name="about_title">Cảnh báo tốc độ 정보</string>
     <string name="about_description">이 앱은 GPS와 도로 데이터를 사용하여 제한 속도를 준수하도록 도와줍니다.</string>
 
-    <string name="start_service_on_open">SpeedAlert 실행 시 서비스 시작</string>
+    <string name="start_service_on_open">Cảnh báo tốc độ 실행 시 서비스 시작</string>
 
     <string name="fetch_interval_label">속도 제한 조회 간격</string>
     <string name="min_distance_label">조회 전 최소 이동 거리</string>
@@ -220,12 +219,12 @@
     <string name="minimize_on_start">앱 최소화</string>
 
     <string name="update_available_title">새 버전 사용 가능</string>
-    <string name="update_available_message">새 버전(%1$s)을 사용할 수 있습니다.\n\n다운로드하고 설치하시겠습니까? Android에서 SpeedAlert이 이 출처의 앱을 설치하도록 설정에서 허용하고 설치를 확인하라는 메시지가 표시될 수 있습니다.</string>
+    <string name="update_available_message">새 버전(%1$s)을 사용할 수 있습니다.\n\n다운로드하고 설치하시겠습니까? Android에서 Cảnh báo tốc độ이 이 출처의 앱을 설치하도록 설정에서 허용하고 설치를 확인하라는 메시지가 표시될 수 있습니다.</string>
     <string name="update_available_open">다운로드 및 설치</string>
     <string name="update_available_cancel">취소</string>
     <string name="update_downloading">업데이트 다운로드 중…</string>
     <string name="update_download_failed">업데이트를 다운로드하거나 설치를 시작하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
-    <string name="update_install_permission_denied">Android 설정에서 SpeedAlert이 이 출처의 앱을 설치하도록 허용한 후 다시 시도하세요.</string>
+    <string name="update_install_permission_denied">Android 설정에서 Cảnh báo tốc độ이 이 출처의 앱을 설치하도록 허용한 후 다시 시도하세요.</string>
     <string name="changelog_prompt_title">변경 내역을 표시할까요?</string>
     <string name="changelog_prompt_message">이 버전의 변경 내역을 확인하시겠습니까?</string>
     <string name="changelog_prompt_yes">예</string>
@@ -265,7 +264,7 @@
     <string name="download_databases"><![CDATA[
     <a href="https://github.com/hvdwolf/SpeedAlert_Databases/tags">데이터베이스 다운로드</a>
 ]]></string>
-   <string name="database_download_warning">&lt;continent&gt;-&lt;YearMonth&gt; 아래의 "Downloads" 아이콘을 누르지 마세요. &lt;continent&gt;-&lt;YearMonth&gt;를 눌러 해당 대륙을 열고 필요한 국가를 선택하세요. SpeedAlert는 선택한 국가만 설치할 수 있으며, 대륙 전체 ZIP은 설치할 수 없습니다.</string>
+   <string name="database_download_warning">&lt;continent&gt;-&lt;YearMonth&gt; 아래의 "Downloads" 아이콘을 누르지 마세요. &lt;continent&gt;-&lt;YearMonth&gt;를 눌러 해당 대륙을 열고 필요한 국가를 선택하세요. Cảnh báo tốc độ는 선택한 국가만 설치할 수 있으며, 대륙 전체 ZIP은 설치할 수 없습니다.</string>
     <string name="install_database"><![CDATA[<a href="#">데이터베이스 설치</a>]]></string>
     <string name="select_7z_db">.7z 데이터베이스 파일을 선택하세요</string>
     <string name="extraction_failed">추출 실패</string>
@@ -288,7 +287,7 @@
     <string name="stop_gps_recording">GPS 기록 중지</string>
     <string name="gps_recording_active">GPS 기록 중</string>
     <string name="gps_recording_stopped">GPS 기록 중지됨</string>
-    <string name="start_gps_tracking_on_service_start">SpeedAlert 서비스 시작 시 GPS 기록 자동 시작</string>
+    <string name="start_gps_tracking_on_service_start">Cảnh báo tốc độ 서비스 시작 시 GPS 기록 자동 시작</string>
     <string name="gps_recording_points">GPS 지점: %1$d</string>
     <string name="gps_recording_points_saved">저장된 GPS 지점: %1$d</string>
     <string name="gps_recording_points_initial">GPS 지점: 0</string>
