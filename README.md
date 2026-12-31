@@ -1,5 +1,7 @@
 # SpeedAlert VN
 
+**[Tải APK v2.9.1-vn.1 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.1/SpeedAlert-VN-2.9.1-vn.1.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
+
 SpeedAlert VN hiển thị **giới hạn tốc độ của đoạn đường và tốc độ GPS của xe** trên một biển báo nổi khi bạn dùng ứng dụng dẫn đường. Bạn có thể tra cứu giới hạn tốc độ tại Việt Nam ngay cả khi mất mạng. Dữ liệu đã có trong APK, không cần tải bản đồ hay nhập khóa API.
 
 | Dưới ngưỡng cảnh báo | Vượt ngưỡng cảnh báo | Chưa rõ giới hạn |
