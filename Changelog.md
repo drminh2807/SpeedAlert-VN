@@ -1,3 +1,7 @@
+## Cảnh báo tốc độ 2.9.1-vn.5
+
+- Đổi biểu tượng ứng dụng và thông báo thành biển giới hạn tốc độ 60. Biển nổi vẫn hiển thị giới hạn theo đoạn đường.
+
 ## Cảnh báo tốc độ 2.9.1-vn.4
 
 - Đổi tên hiển thị từ SpeedAlert VN thành **Cảnh báo tốc độ**. Bạn có thể cài đè để giữ dữ liệu và cài đặt.

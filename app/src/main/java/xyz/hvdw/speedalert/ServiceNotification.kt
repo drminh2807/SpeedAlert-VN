@@ -41,7 +41,7 @@ class ServiceNotification(private val context: Context) {
         return NotificationCompat.Builder(context, channelId)
             .setContentTitle(context.getString(R.string.notif_service_running_title))
             .setContentText(context.getString(R.string.notif_service_running_text))
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_stat_60)
             .setContentIntent(pending)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)

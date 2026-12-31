@@ -12,8 +12,8 @@ android {
         applicationId = "xyz.hvdw.speedalert.vn"
         minSdk = 27
         targetSdk = 33
-        versionCode = 30
-        versionName = "2.9.1-vn.4"
+        versionCode = 31
+        versionName = "2.9.1-vn.5"
 
         // Only include the ABIs you want in the final APK
         ndk {
