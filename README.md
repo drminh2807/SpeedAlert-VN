@@ -1,6 +1,6 @@
 # SpeedAlert VN
 
-**[Tải APK v2.9.1-vn.1 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.1/SpeedAlert-VN-2.9.1-vn.1.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
+**[Tải APK v2.9.1-vn.2 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.2/SpeedAlert-VN-2.9.1-vn.2.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
 
 SpeedAlert VN hiển thị **giới hạn tốc độ của đoạn đường và tốc độ GPS của xe** trên một biển báo nổi khi bạn dùng ứng dụng dẫn đường. Bạn có thể tra cứu giới hạn tốc độ tại Việt Nam ngay cả khi mất mạng. Dữ liệu đã có trong APK, không cần tải bản đồ hay nhập khóa API.
 
@@ -12,12 +12,26 @@ Số trong vòng tròn là giới hạn theo dữ liệu bản đồ. Số bên 
 
 ## Cài đặt và sử dụng
 
-1. Trên thiết bị Android 8.1 trở lên, mở tệp `SpeedAlert-VN-2.9.1-vn.1.apk` để cài đặt. Nếu tự biên dịch, dùng [APK tạo từ mã nguồn](#biên-dịch-và-kiểm-tra).
+1. Trên thiết bị Android 8.1 trở lên, mở tệp `SpeedAlert-VN-2.9.1-vn.2.apk` để cài đặt. Nếu tự biên dịch, dùng [APK tạo từ mã nguồn](#biên-dịch-và-kiểm-tra).
 2. Mở **SpeedAlert VN**. Cấp quyền vị trí chính xác, thông báo và hiển thị trên ứng dụng khác khi được hỏi.
 3. Bấm **Bắt đầu**, chờ điện thoại nhận tín hiệu GPS rồi mở ứng dụng dẫn đường. Trước khi lái xe, kéo biển báo đến vị trí không che chỉ dẫn.
 4. Để tắt cảnh báo, mở lại SpeedAlert VN và bấm **Dừng**.
 
 Bản VN có mã ứng dụng riêng `xyz.hvdw.speedalert.vn` nên cài được song song với [SpeedAlert gốc](https://github.com/hvdwolf/SpeedAlert/tree/2ec8993037c280fa95f0516a96ab4dbc927b047d). APK do dự án gốc phát hành không cập nhật bản VN.
+
+## Ưu tiên Goong (tùy chọn)
+
+Goong mặc định tắt. Để dùng [Goong Speed Limit](https://help.goong.io/kb/rest-api/speed-limit/speed-limit-canh-bao-gioi-han-toc-do/), bạn cần khóa được Goong cấp quyền cho dịch vụ này.
+
+1. Mở **Tùy chọn → Settings → Thêm API key Goong**.
+2. Nhập khóa, chọn **Lưu và bật**. Khi ứng dụng nhận diện Việt Nam (mặc định nếu chưa biết quốc gia), mỗi lần tra cứu sẽ gửi tọa độ GPS và hướng di chuyển nếu có tới Goong. Các lượt gọi có thể phát sinh phí theo gói của bạn.
+3. Tắt **Ưu tiên Goong tại Việt Nam** để ngừng gửi yêu cầu mà vẫn giữ khóa. Chọn **Đổi hoặc xóa API key Goong → Xóa khóa** để gỡ khóa khỏi máy.
+
+Khóa API được mã hóa bằng AES-GCM với khóa bảo vệ trong Android Keystore. Tệp đã mã hóa nằm trong thư mục riêng không sao lưu. Bạn cần nhập lại khóa khi cài mới. Không đưa khóa vào mã nguồn hoặc báo lỗi công khai.
+
+Nếu Goong không khả dụng, trả về điểm cách vị trí GPS hơn 50 m hoặc chưa xác định được chiều đi khi giới hạn hai chiều khác nhau, ứng dụng chuyển sang dữ liệu OSM. Nếu cả hai nguồn đều thiếu, biển hiện dấu gạch. Khi mất GPS, tốc độ hiện `--` và ứng dụng tạm dừng tra cứu.
+
+Để giảm số lượt gọi, tăng khoảng thời gian hoặc quãng đường tối thiểu giữa các lần tra trong Settings. Mặc định là 2 giây và 10 m. Khi máy chủ trả HTTP 401, 402, 403 hoặc 429, ứng dụng tạm ngừng gọi Goong 5 phút. Khi lỗi kết nối, thời gian chờ là 30 giây.
 
 ## Khi biển báo không hiện hoặc hiển thị sai
 

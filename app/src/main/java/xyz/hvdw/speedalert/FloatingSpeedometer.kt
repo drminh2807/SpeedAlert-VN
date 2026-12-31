@@ -378,7 +378,6 @@ class FloatingSpeedometer(
 
 
     fun showNoGps() {
-        val unit = settings.displayUnit()
         val noGps = context.getString(R.string.overlay_no_gps)
 
         if (settings.useSignOverlay()) {
@@ -393,13 +392,13 @@ class FloatingSpeedometer(
                 txtSpeedSign?.visibility = View.GONE
             } else {
                 txtSpeedSign?.visibility = View.VISIBLE
-                txtSpeedSign?.text = "-- $unit"
+                txtSpeedSign?.text = "--"
                 txtSpeedSign?.setTextColor(0xFFFFAA00.toInt())
             }
 
         } else {
             // TEXT MODE (unchanged)
-            txtSpeed?.text = "-- $unit"
+            txtSpeed?.text = "--"
             txtLimit?.text = noGps
 
             txtSpeed?.setTextColor(0xFFFFAA00.toInt())

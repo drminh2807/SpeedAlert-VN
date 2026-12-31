@@ -27,4 +27,12 @@
     <string name="changelog_prompt_message">Đã tích hợp dữ liệu tốc độ Việt Nam. Biển màu xám có dấu gạch khi chưa xác định được giới hạn. Luôn ưu tiên biển báo thực tế.</string>
     <string name="changelog_prompt_yes">Xem</string>
     <string name="changelog_prompt_no">Đóng</string>
+    <string name="goong_title">Ưu tiên Goong tại Việt Nam</string>
+    <string name="goong_notice">Khi bật, ứng dụng gửi tọa độ GPS và hướng đi (nếu có) tới Goong, có sử dụng hạn mức API. Nếu tra cứu thất bại, ứng dụng dùng dữ liệu offline.</string>
+    <string name="goong_add">Thêm API key Goong</string>
+    <string name="goong_edit">Đổi hoặc xóa API key Goong</string>
+    <string name="goong_save">Lưu và bật</string>
+    <string name="goong_delete">Xóa khóa</string>
+    <string name="goong_failed">Không thể cập nhật kho khóa bảo mật</string>
+    <string name="goong_invalid">Nhập khóa không chứa khoảng trắng</string>
 </resources>

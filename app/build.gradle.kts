@@ -12,8 +12,8 @@ android {
         applicationId = "xyz.hvdw.speedalert.vn"
         minSdk = 27
         targetSdk = 33
-        versionCode = 27
-        versionName = "2.9.1-vn.1"
+        versionCode = 28
+        versionName = "2.9.1-vn.2"
 
         // Only include the ABIs you want in the final APK
         ndk {
@@ -70,6 +70,8 @@ kotlin {
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20231013")
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.appcompat:appcompat:1.6.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")

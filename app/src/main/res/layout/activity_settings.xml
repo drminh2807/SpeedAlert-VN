@@ -11,6 +11,25 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <Switch
+            android:id="@+id/goongEnabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/goong_title"
+            android:saveEnabled="false" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/goong_notice" />
+
+        <Button
+            android:id="@+id/goongKey"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/goong_add" />
+
         <!-- ===================================================== -->
         <!-- OVERLAY HEADER                                        -->
         <!-- ===================================================== -->

@@ -336,4 +336,12 @@
 
     <string name="log_trimmed_auto">Log file was %1$d MB and has been cleared automatically</string>
     <string name="log_trim_failed">Failed to clear log: %1$s</string>
+    <string name="goong_title">Prefer Goong in Vietnam</string>
+    <string name="goong_notice">When enabled, GPS coordinates and available heading are sent to Goong and count towards your quota. Offline data is used if unavailable.</string>
+    <string name="goong_add">Add Goong API key</string>
+    <string name="goong_edit">Replace or delete Goong API key</string>
+    <string name="goong_save">Save and enable</string>
+    <string name="goong_delete">Delete key</string>
+    <string name="goong_failed">Cannot update secure storage</string>
+    <string name="goong_invalid">Enter a key without spaces</string>
 </resources>

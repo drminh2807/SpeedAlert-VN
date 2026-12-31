@@ -286,10 +286,17 @@ class DrivingService : Service() {
                 restartGpsIfNeeded()
 
                 val loc = lastLocation
-                if (loc != null) {
+                if (goongRevision != GoongSecret.revision) {
+                    goongRevision = GoongSecret.revision
+                    resetLimit()
+                }
+                if (loc != null && hasGpsFix()) {
                     scheduleSpeedLimitFetch()
                     updateLocationAndSpeed()
                     checkCameras()
+                } else {
+                    if (lastFetchLocation != null) resetLimit()
+                    sendSpeedBroadcast(-1, -1)
                 }
 
                 mainHandler.post { updateOverlay() }
@@ -344,7 +351,9 @@ class DrivingService : Service() {
 
     private fun hasGpsFix(): Boolean {
         val age = System.currentTimeMillis() - lastGpsFixTime
-        return age < 5000 && lastAccuracy in 0f..25f
+        val fix = lastLocation ?: return false
+        val fixAge = android.os.SystemClock.elapsedRealtimeNanos() - fix.elapsedRealtimeNanos
+        return age < 5000 && fixAge in 0L..5_000_000_000L && lastAccuracy in 0f..25f
     }
 
     // ---------------------------------------------------------
@@ -386,6 +395,15 @@ class DrivingService : Service() {
     // SPEED LIMIT FETCHING + LOCAL DB + FALLBACKS
     // ---------------------------------------------------------
     private var limitJob: Job? = null
+    private val goong by lazy { GoongClient(applicationContext) }
+    private var goongRevision = GoongSecret.revision
+
+    private fun resetLimit() {
+        limitJob?.cancel()
+        lastFetchLocation = null
+        lastLimitFetchTime = 0L
+        lastLimit = SpeedLimitResult(-1, -1, "unknown")
+    }
 
     private fun scheduleSpeedLimitFetch() {
         val loc = lastLocation ?: return
@@ -429,25 +447,20 @@ class DrivingService : Service() {
                 log("Using country: $country")
 
                 // ---------------------------------------------------------
-                // 1. LOCAL DB LOOKUP
-                // ---------------------------------------------------------
-                localDb.updateCountry(country)
-                val localSpeed = localDb.lookupSpeed(lat, lon)
-
+                // Goong is opt-in. A failed or ambiguous match falls back to the bundled DB.
+                val remote = if (country.equals("VN", true)) goong.lookup(loc) else null
                 if (!isActive) return@launch
-
-                if (localSpeed != null && localSpeed > 0) {
-                    candidate = SpeedLimitResult(
-                        speedKmh = -1,
-                        roadLimitWithoutUnit = localSpeed,
-                        source = "localdb:${country.lowercase()}"
-                    )
-                    log("Local DB hit: $candidate")
+                if (remote != null) {
+                    candidate = SpeedLimitResult(-1, remote, "goong")
                 } else {
-                    log("Local DB miss for country=$country")
+                    localDb.updateCountry(country)
+                    val localSpeed = localDb.lookupSpeed(lat, lon)
+                    if (!isActive) return@launch
+                    if (localSpeed != null && localSpeed > 0) {
+                        candidate = SpeedLimitResult(-1, localSpeed, "localdb:${country.lowercase()}")
+                    }
                 }
 
-                // ---------------------------------------------------------
                 // 2. OVERPASS outside VN only. A local miss in VN must remain unknown.
                 // ---------------------------------------------------------
                 if (candidate == null && !country.equals("VN", ignoreCase = true)) {
@@ -647,7 +660,7 @@ class DrivingService : Service() {
             putExtra("speed", speed)
             putExtra("limit", cleanLimit)
             putExtra("overspeed", overspeed)
-            putExtra("accuracy", lastAccuracy)
+            putExtra("accuracy", if (speed < 0) -1f else lastAccuracy)
         }
         sendBroadcast(intent)
     }
