@@ -14,7 +14,7 @@ class MediaBroadcastManager(private val context: Context) {
     }
 
     fun updateMetadata(appName: String, speed: Int, limit: Int, useMph: Boolean) {
-        val intent = Intent("xyz.hvdw.speedalert.MEDIA_UPDATE").apply {
+        val intent = Intent("xyz.hvdw.speedalert.vn.MEDIA_UPDATE").apply {
             putExtra("app", appName)
             putExtra("speed", speed)
             putExtra("limit", limit)

@@ -296,11 +296,6 @@ class FloatingSpeedometer(
         val displaySpeed = settings.convertSpeed(speed)
         val displayLimit = settings.convertSpeed(limit)
 
-        // Background + padding
-        root?.setBackgroundResource(R.drawable.speedometer_bg)
-        val pad = (8 * context.resources.displayMetrics.density).toInt()
-        root?.setPadding(pad, pad, pad, pad)
-
         val speedText =
             if (settings.showUnits()) "$displaySpeed $unit" else "$displaySpeed"
 
@@ -326,6 +321,12 @@ class FloatingSpeedometer(
         }
 
         // -----------------------------
+        // Keep the sign circular when the GPS speed is hidden.
+        val pad = (3 * context.resources.displayMetrics.density).toInt()
+        val extra = if (txtSpeedSign?.visibility == View.VISIBLE) 3 * pad else 0
+        val vertical = settings.useVerticalSignOverlay()
+        root?.setPadding(pad, pad, if (vertical) pad else pad + extra, if (vertical) pad + extra else pad)
+
         // LIMIT SIGN
         // -----------------------------
         if (limit > 0) {
@@ -333,27 +334,22 @@ class FloatingSpeedometer(
             txtLimitSign?.text = displayLimit.toString()
         } else {
             imgLimitSign?.setImageResource(R.drawable.speed_sign_empty)
-            txtLimitSign?.text = ""
+            txtLimitSign?.text = "—"
         }
 
         // -----------------------------
         // COLOR LOGIC
         // -----------------------------
-        val normalColor = context.getColor(R.color.speed_text_day)
-        val nightColor = context.getColor(R.color.speed_text_night)
-        val baseColor = if (isNightMode()) nightColor else normalColor
-
         val brightness = prefs.getInt("speedo_brightness", 100)
-        val finalColor = applyBrightness(baseColor, brightness)
+        val finalColor = applyBrightness(Color.WHITE, brightness)
 
         if (overspeed) {
             txtSpeedSign?.setTextColor(0xFFFF4444.toInt())
-            txtLimitSign?.setTextColor(0xFFCC0000.toInt())
         } else {
             txtSpeedSign?.setTextColor(finalColor)
-            txtLimitSign?.setTextColor(Color.BLACK)
         }
 
+        txtLimitSign?.setTextColor(if (limit > 0) Color.BLACK else Color.DKGRAY)
         updateMuteIcon()
         applyOverlayBackgroundAlpha()
     }
@@ -388,9 +384,9 @@ class FloatingSpeedometer(
         if (settings.useSignOverlay()) {
 
             // LIMIT SIGN
-            txtLimitSign?.text = ""
+            txtLimitSign?.text = "—"
             imgLimitSign?.setImageResource(R.drawable.speed_sign_empty)
-            txtLimitSign?.setTextColor(0xFFFFAA00.toInt())
+            txtLimitSign?.setTextColor(Color.DKGRAY)
 
             // CURRENT SPEED (may be hidden)
             if (settings.hideCurrentSpeed()) {
@@ -480,7 +476,7 @@ class FloatingSpeedometer(
         // SCALE SIGN CONTAINER (sign mode)
         // -----------------------------
         if (settings.useSignOverlay()) {
-            val baseSignSizeDp = 46f
+            val baseSignSizeDp = 58f
             val scaledSizePx = (baseSignSizeDp * scale * context.resources.displayMetrics.density).toInt()
             signContainer?.layoutParams?.width = scaledSizePx
             signContainer?.layoutParams?.height = scaledSizePx
@@ -519,7 +515,7 @@ class FloatingSpeedometer(
 
         val limitTextSize = scaledTextSize(baseLimit, scale, displayLimit)
         txtLimit?.textSize = limitTextSize
-        txtLimitSign?.textSize = limitTextSize
+        txtLimitSign?.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, scaledTextSize(26f, scale, displayLimit))
     }
 
     // Make the text smaller at 100 or higher in the displayed speed unit.

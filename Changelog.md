@@ -1,3 +1,10 @@
+## SpeedAlert VN 2.9.1-vn.1
+
+- Tích hợp dữ liệu tốc độ Việt Nam 12/2026 và ưu tiên tra cứu cục bộ.
+- Biển tròn viền đỏ, nền trắng, tốc độ GPS bên cạnh. Biển xám khi thiếu dữ liệu.
+- Không suy đoán giới hạn từ tốc độ xe ở Việt Nam.
+- Tách ứng dụng VN khỏi bản gốc để có thể cài song song.
+
 ## Changelog 2.9.1 (29-12-2026)
 
 - App and database update checks, now run at app startup and are repeated every 30 minutes. Before the app only checked at startup, but when the app starts when Android starts or "wakes up", WiFi (via hotspot) is not always up yet, so the app can't check.

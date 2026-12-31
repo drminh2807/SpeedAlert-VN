@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">SpeedAlert VN</string>
+    <string name="speed_value_placeholder">Tốc độ xe  —</string>
+    <string name="limit_value_placeholder">Giới hạn  —</string>
+    <string name="status_value_placeholder">Đang chờ GPS…</string>
+    <string name="start_service">Bắt đầu</string>
+    <string name="stop_service">Dừng</string>
+    <string name="start_gps_recording">Ghi hành trình</string>
+    <string name="stop_gps_recording">Dừng ghi</string>
+    <string name="gps_recording_active">Đang ghi hành trình</string>
+    <string name="gps_recording_stopped">Chưa ghi hành trình</string>
+    <string name="gps_recording_points">Điểm GPS: %1$d</string>
+    <string name="gps_recording_points_initial">Điểm GPS: 0</string>
+    <string name="btn_manage_gpx_files">Quản lý tệp GPX</string>
+    <string name="gps_accuracy">Sai số GPS: %.1f m</string>
+    <string name="gps_waiting">Đang chờ GPS…</string>
+    <string name="btn_more">Tùy chọn</string>
+    <string name="dialog_overlay_title">Hiện biển báo nổi</string>
+    <string name="dialog_overlay_message">Cho phép SpeedAlert VN hiển thị trên ứng dụng khác để xem biển báo khi dùng bản đồ.</string>
+    <string name="dialog_grant">Cấp quyền</string>
+    <string name="overlay_permission_missing">Cần quyền hiển thị trên ứng dụng khác</string>
+    <string name="show_overlay">Hiện tốc độ nổi</string>
+    <string name="use_sign_overlay">Hiện biển báo tốc độ</string>
+    <string name="use_vertical_sign_overlay">Xếp biển báo và tốc độ theo chiều dọc</string>
+    <string name="use_country_fallback">Ước tính tốc độ mặc định ngoài Việt Nam</string>
+    <string name="changelog_prompt_title">Xem thay đổi?</string>
+    <string name="changelog_prompt_message">Đã tích hợp dữ liệu tốc độ Việt Nam. Biển màu xám có dấu gạch khi chưa xác định được giới hạn. Luôn ưu tiên biển báo thực tế.</string>
+    <string name="changelog_prompt_yes">Xem</string>
+    <string name="changelog_prompt_no">Đóng</string>
+</resources>

@@ -33,13 +33,13 @@ class DrivingService : Service() {
 
     companion object {
         const val ACTION_START_GPS_RECORDING =
-        "xyz.hvdw.speedalert.action.START_GPS_RECORDING"
+        "xyz.hvdw.speedalert.vn.action.START_GPS_RECORDING"
 
         const val ACTION_STOP_GPS_RECORDING =
-        "xyz.hvdw.speedalert.action.STOP_GPS_RECORDING"
+        "xyz.hvdw.speedalert.vn.action.STOP_GPS_RECORDING"
 
         const val ACTION_GPS_RECORDING_STATUS =
-        "xyz.hvdw.speedalert.GPS_RECORDING_STATUS"
+        "xyz.hvdw.speedalert.vn.GPS_RECORDING_STATUS"
 
         const val EXTRA_GPS_RECORDING = "gps_recording"
         const val EXTRA_GPS_RECORDING_FILE = "gps_recording_file"
@@ -65,12 +65,12 @@ class DrivingService : Service() {
     private var toastOverlay: FloatingToastOverlay? = null
 
     private var lastLimitFetchTime = 0L
-    private var lastLimit = SpeedLimitResult(-1, -1, "none")
+    @Volatile private var lastLimit = SpeedLimitResult(-1, -1, "none")
     private var lastBeepTime = 0L
     private var lastCameraStage = 0 // 0 = none, 1 = 200m, 2 = 150m, 3 = 50m
     private var currentCameraStage = 0
     private var lastCameraDistance = Double.MAX_VALUE
-    private var lastCountryUpdateTime = 0L
+    @Volatile private var lastCountryUpdateTime = 0L
 
     private var running = true
 
@@ -310,7 +310,10 @@ class DrivingService : Service() {
         lastGpsFixTime = System.currentTimeMillis()
         lastAccuracy = loc.accuracy
 
-        updateCountryCodeIfNeeded(loc.latitude, loc.longitude)
+        // Geocoder may block when the device starts without a network.
+        if (System.currentTimeMillis() - lastCountryUpdateTime >= 5 * 60 * 1000) {
+            scope.launch(Dispatchers.IO) { updateCountryCodeIfNeeded(loc.latitude, loc.longitude) }
+        }
 
         if (::gpsTrackRecorder.isInitialized && gpsTrackRecorder.isRecording()) {
             try {
@@ -417,41 +420,37 @@ class DrivingService : Service() {
             // If this job is cancelled before starting, bail out
             if (!isActive) return@launch
 
-            // Snapshot: we NEVER lose this unless we get a better one
-            val previousLimit = lastLimit
             var candidate: SpeedLimitResult? = null
 
             try {
                 val acc = lastAccuracy
                 val radius = dynamicRadius(acc)
-                val country = settings.getCountryCode()
-                log("Using stored country: ${country ?: "none"}")
+                val country = settings.getCountryCode() ?: "VN"
+                log("Using country: $country")
 
                 // ---------------------------------------------------------
                 // 1. LOCAL DB LOOKUP
                 // ---------------------------------------------------------
-                if (country != null) {
-                    localDb.updateCountry(country)
-                    val localSpeed = localDb.lookupSpeed(lat, lon)
+                localDb.updateCountry(country)
+                val localSpeed = localDb.lookupSpeed(lat, lon)
 
-                    if (!isActive) return@launch
+                if (!isActive) return@launch
 
-                    if (localSpeed != null && localSpeed > 0) {
-                        candidate = SpeedLimitResult(
-                            speedKmh = -1,
-                            roadLimitWithoutUnit = localSpeed,
-                            source = "localdb:${country.lowercase()}"
-                        )
-                        log("Local DB hit: $candidate")
-                    } else {
-                        log("Local DB miss for country=$country")
-                    }
+                if (localSpeed != null && localSpeed > 0) {
+                    candidate = SpeedLimitResult(
+                        speedKmh = -1,
+                        roadLimitWithoutUnit = localSpeed,
+                        source = "localdb:${country.lowercase()}"
+                    )
+                    log("Local DB hit: $candidate")
+                } else {
+                    log("Local DB miss for country=$country")
                 }
 
                 // ---------------------------------------------------------
-                // 2. OVERPASS (only if DB did NOT give a value)
+                // 2. OVERPASS outside VN only. A local miss in VN must remain unknown.
                 // ---------------------------------------------------------
-                if (candidate == null) {
+                if (candidate == null && !country.equals("VN", ignoreCase = true)) {
                     log("Calling repo for $lat,$lon (radius=$radius)")
                     val fetched = repo.getSpeedLimit(lat, lon, radius)
                     log("Repo returned: $fetched")
@@ -469,8 +468,8 @@ class DrivingService : Service() {
                 // ---------------------------------------------------------
                 // 3. FALLBACK (only if still nothing AND enabled)
                 // ---------------------------------------------------------
-                if (candidate == null && settings.useCountryFallback()) {
-                    val fbCountry = settings.getCountryCode() ?: country
+                if (candidate == null && !country.equals("VN", ignoreCase = true) && settings.useCountryFallback()) {
+                    val fbCountry = country
                     val fb = CountrySpeedFallbacks.get(fbCountry)
 
                     if (!isActive) return@launch
@@ -486,14 +485,14 @@ class DrivingService : Service() {
                         candidate = SpeedLimitResult(
                             speedKmh = -1,
                             roadLimitWithoutUnit = chosen,
-                            source = "fallback:${fbCountry ?: "unknown"}"
+                            source = "fallback:$fbCountry"
                         )
                         log("Fallback applied: $candidate")
                     } else {
                         log("Fallback produced non‑positive value — ignoring")
                     }
                 } else if (candidate == null && !settings.useCountryFallback()) {
-                    log("Fallback disabled — keeping previous speed limit")
+                    log("No matched speed limit")
                 }
 
             } catch (e: Exception) {
@@ -505,10 +504,8 @@ class DrivingService : Service() {
             // ---------------------------------------------------------
             if (!isActive) return@launch
 
-            val finalLimit = candidate?.takeIf { it.roadLimitWithoutUnit > 0 } ?: run {
-                log("No valid new limit — keeping previous: $previousLimit")
-                previousLimit
-            }
+            val finalLimit = candidate?.takeIf { it.roadLimitWithoutUnit > 0 }
+                ?: SpeedLimitResult(-1, -1, "unknown")
 
             lastLimit = finalLimit
             log("Final lastLimit after fetch: $lastLimit")
@@ -546,7 +543,7 @@ class DrivingService : Service() {
     // OVERLAY + BEEP
     // ---------------------------------------------------------
     private fun updateOverlay() {
-        if (!settings.getShowSpeedometer()) {
+        if (!settings.getShowSpeedometer() || !android.provider.Settings.canDrawOverlays(this)) {
             speedometer?.hide()
             speedometer = null
             return
@@ -570,6 +567,7 @@ class DrivingService : Service() {
         val displaySpeed = speedToDisplay(lastSpeed)
         // If we have no valid speed limit yet, keep showing grey sign
         if (lastLimit.roadLimitWithoutUnit <= 0) {
+            lastBeepTime = 0L
             if (settings.useSignOverlay()) {
                 speedometer?.updateSpeedSignMode(displaySpeed, -1, false)
             } else {
@@ -644,7 +642,7 @@ class DrivingService : Service() {
         val cleanLimit = if (limit > 0) limit else -1
         val overspeed = calculateOverspeed(cleanLimit, speed)
 
-        val intent = Intent("xyz.hvdw.speedalert.SPEED_UPDATE").apply {
+        val intent = Intent("xyz.hvdw.speedalert.vn.SPEED_UPDATE").apply {
             setPackage(packageName)
             putExtra("speed", speed)
             putExtra("limit", cleanLimit)

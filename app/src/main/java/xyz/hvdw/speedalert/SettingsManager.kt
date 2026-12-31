@@ -8,6 +8,7 @@ import kotlin.math.roundToInt
 class SettingsManager(context: Context) {
 
     private val prefs = context.getSharedPreferences("speedalert_settings", Context.MODE_PRIVATE)
+    private val initialOverlayY = (88 * context.resources.displayMetrics.density).toInt()
 
     // ---------------------------------------------------------
     // SPEEDOMETER OVERLAY
@@ -20,7 +21,7 @@ class SettingsManager(context: Context) {
     }
 
     fun useSignOverlay(): Boolean {
-        return prefs.getBoolean("use_sign_overlay", false)
+        return prefs.getBoolean("use_sign_overlay", true)
     }
 
     fun setUseSignOverlay(value: Boolean) {
@@ -96,7 +97,7 @@ class SettingsManager(context: Context) {
     // Does the user want country fallback speeds?
     // ---------------------------------------------------------
     fun useCountryFallback(): Boolean {
-        return prefs.getBoolean("swuse_country_fallback", true)
+        return prefs.getBoolean("swuse_country_fallback", false)
     }
 
     fun setUseCountryFallback(value: Boolean) {
@@ -153,7 +154,7 @@ class SettingsManager(context: Context) {
     }
 
     fun showSpeakerMuteButton(): Boolean =
-        prefs.getBoolean("show_mute_button", true)
+        prefs.getBoolean("show_mute_button", false)
 
     fun setShowSpeakerMuteButton(value: Boolean) {
         prefs.edit().putBoolean("show_mute_button", value).apply()
@@ -254,7 +255,7 @@ class SettingsManager(context: Context) {
         prefs.getInt("overlay_x", 50)
 
     fun getOverlayY(): Int =
-        prefs.getInt("overlay_y", 50)
+        prefs.getInt("overlay_y", initialOverlayY)
 
     fun setOverlayX(x: Int) {
         prefs.edit().putInt("overlay_x", x).apply()
@@ -327,7 +328,7 @@ class SettingsManager(context: Context) {
     // Get/set speed limit retrieval thresholds
     // ---------------------------------------------------------
     fun getSpeedLimitFetchIntervalMs(): Long {
-        return prefs.getLong("speed_limit_fetch_interval", 4000L)
+        return prefs.getLong("speed_limit_fetch_interval", 2000L)
     }
 
     fun setSpeedLimitFetchIntervalMs(value: Long) {

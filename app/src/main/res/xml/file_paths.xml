@@ -9,7 +9,7 @@
     <!-- GPX files -->
     <external-path
         name="tracks"
-        path="Android/media/xyz.hvdw.speedalert/tracks/" />
+        path="Android/media/xyz.hvdw.speedalert.vn/tracks/" />
 
     <!-- Fallback GPX track files in internal storage -->
     <files-path

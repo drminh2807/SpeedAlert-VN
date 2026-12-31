@@ -218,7 +218,7 @@ class MainActivity : AppCompatActivity() {
         checkBackgroundLocationPermission()
         requestBatteryOptimizationExemption()
 
-        registerReceiver(speedReceiver, IntentFilter("xyz.hvdw.speedalert.SPEED_UPDATE"))
+        registerReceiver(speedReceiver, IntentFilter("xyz.hvdw.speedalert.vn.SPEED_UPDATE"))
 
         val gpsRecordingFilter = IntentFilter(
             DrivingService.ACTION_GPS_RECORDING_STATUS
@@ -438,7 +438,7 @@ class MainActivity : AppCompatActivity() {
         startActivity(
             Intent(
                 Intent.ACTION_VIEW,
-                Uri.parse("https://github.com/hvdwolf/SpeedAlert/blob/main/Changelog.md")
+                Uri.parse("https://github.com/drminh2807/SpeedAlert-VN/blob/main/Changelog.md")
             )
         )
     }
@@ -590,7 +590,7 @@ class MainActivity : AppCompatActivity() {
     private fun checkForNewVersion(manual: Boolean = false) {
         Thread {
             try {
-                val url = URL("https://api.github.com/repos/hvdwolf/SpeedAlert/releases/latest")
+                val url = URL("https://api.github.com/repos/drminh2807/SpeedAlert-VN/releases/latest")
                 val conn = url.openConnection() as HttpURLConnection
                 conn.connectTimeout = 5000
                 conn.readTimeout = 5000
@@ -657,7 +657,7 @@ class MainActivity : AppCompatActivity() {
 
             // Speed-limit databases
             for (iso in allIsoCodes) {
-                val file = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert/$iso.sqlite")
+                val file = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert.vn/$iso.sqlite")
                 if (file.exists()) {
                     databases.add(CountryDatabase(iso, file))
                 }
@@ -665,7 +665,7 @@ class MainActivity : AppCompatActivity() {
 
             // Camera databases
             for (iso in allIsoCodes) {
-                val file = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert/$iso-camera.sqlite")
+                val file = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert.vn/$iso-camera.sqlite")
                 if (file.exists()) {
                     databases.add(CountryDatabase(iso, file))
                 }
@@ -815,7 +815,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun downloadUpdateApk(expectedVersion: String): File {
         val metadataConnection = URL(
-            "https://api.github.com/repos/hvdwolf/SpeedAlert/releases/latest"
+            "https://api.github.com/repos/drminh2807/SpeedAlert-VN/releases/latest"
         ).openConnection() as HttpURLConnection
         metadataConnection.connectTimeout = 10_000
         metadataConnection.readTimeout = 10_000
@@ -841,7 +841,7 @@ class MainActivity : AppCompatActivity() {
         var apkAsset: JSONObject? = null
         for (index in 0 until assets.length()) {
             val asset = assets.getJSONObject(index)
-            if (asset.optString("name") == "xyz.hvdw.speedalert.apk") {
+            if (asset.optString("name") == "xyz.hvdw.speedalert.vn.apk") {
                 apkAsset = asset
                 break
             }

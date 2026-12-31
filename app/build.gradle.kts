@@ -6,13 +6,14 @@ plugins {
 android {
     namespace = "xyz.hvdw.speedalert"
     compileSdk = 34
+    buildToolsVersion = "35.0.0"
 
     defaultConfig {
-        applicationId = "xyz.hvdw.speedalert"
+        applicationId = "xyz.hvdw.speedalert.vn"
         minSdk = 27
         targetSdk = 33
         versionCode = 27
-        versionName = "2.9.1"
+        versionName = "2.9.1-vn.1"
 
         // Only include the ABIs you want in the final APK
         ndk {
@@ -62,7 +63,7 @@ android {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(17)
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }

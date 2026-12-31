@@ -1,3 +1,31 @@
+# SpeedAlert VN
+
+Bản Android dựa trên [SpeedAlert 2.9.1](https://github.com/hvdwolf/SpeedAlert/tree/2ec8993037c280fa95f0516a96ab4dbc927b047d) của HvdWolf. Phiên bản VN dùng mã ứng dụng riêng `xyz.hvdw.speedalert.vn` nên có thể cài song song với bản gốc.
+
+## Dùng trên điện thoại
+
+1. Cấp quyền vị trí chính xác, thông báo và hiển thị trên ứng dụng khác.
+2. Bấm **Bắt đầu** (Start service), rồi mở ứng dụng dẫn đường. Kéo biển báo tới vị trí mong muốn.
+3. Biển tròn viền đỏ hiển thị giới hạn trong dữ liệu. Số bên cạnh là tốc độ GPS, chuyển đỏ khi vượt ngưỡng cảnh báo. Biển xám có dấu gạch khi chưa có kết quả. Chọn **Dừng** để tắt.
+
+App đã có sẵn dữ liệu tốc độ Việt Nam, không cần tải bản đồ hay nhập API key. Bản VN ưu tiên tệp do người dùng cài thủ công ở thư mục media của ứng dụng, sau đó dùng bản tích hợp. Khi ở Việt Nam, ứng dụng không tra Overpass và không đoán giới hạn từ tốc độ xe. Những tính năng khác như kiểm tra cập nhật và nhận diện quốc gia của Android có thể sử dụng mạng. Dữ liệu camera là tùy chọn, tải riêng.
+
+Đường thiếu thẻ tốc độ, đường song hành, cầu vượt, biển tạm, giới hạn riêng theo làn hoặc loại xe có thể cho kết quả thiếu hoặc sai. Luôn theo biển báo tại chỗ.
+
+## Dữ liệu và giấy phép
+
+- Mã nguồn giữ [giấy phép MIT](LICENSE) của HvdWolf.
+- Tệp `app/src/main/assets/vn.sqlite` là bản giải nén nguyên trạng từ [SpeedAlert_Databases của HvdWolf, asia-202612](https://github.com/hvdwolf/SpeedAlert_Databases/releases/tag/asia-202612), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Dữ liệu đường © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Giấy phép MIT của ứng dụng không thay thế giấy phép dữ liệu.
+
+## Biên dịch
+
+Dùng JDK 17, Android SDK 34, Build Tools 35.0.0. Đặt biến ANDROID_HOME rồi chạy `./gradlew assembleDebug`. APK nằm tại `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Tài liệu bản gốc
+
+Các hướng dẫn và hình minh họa bên dưới mô tả bản gốc. Với bản VN, dùng hướng dẫn và mã nguồn ở trên.
+
 # Speed Alert
 ![logo](./images/logo.png)<br>
 

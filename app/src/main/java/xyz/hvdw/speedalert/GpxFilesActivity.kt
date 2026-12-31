@@ -125,7 +125,7 @@ class GpxFilesActivity : AppCompatActivity() {
                 selected.map { file ->
                     FileProvider.getUriForFile(
                         this,
-                        "xyz.hvdw.speedalert.fileprovider",
+                        "xyz.hvdw.speedalert.vn.fileprovider",
                         file
                     )
                 }
@@ -173,7 +173,7 @@ class GpxFilesActivity : AppCompatActivity() {
 
             val uri = FileProvider.getUriForFile(
                 this,
-                "xyz.hvdw.speedalert.fileprovider",
+                "xyz.hvdw.speedalert.vn.fileprovider",
                 archive
             )
             val shareIntent = Intent(Intent.ACTION_SEND).apply {

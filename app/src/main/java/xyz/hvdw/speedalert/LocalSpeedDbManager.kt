@@ -8,7 +8,7 @@ class LocalSpeedDbManager(private val service: DrivingService) {
 
     companion object {
         private const val TAG = "LocalSpeedDbManager"
-        private const val DB_DIR = "/storage/emulated/0/Android/media/xyz.hvdw.speedalert"
+        private const val DB_DIR = "/storage/emulated/0/Android/media/xyz.hvdw.speedalert.vn"
     }
 
     private var dbMap: Map<String, File> = emptyMap()
@@ -112,7 +112,8 @@ class LocalSpeedDbManager(private val service: DrivingService) {
         activeDb = null
         activeCountry = null
 
-        val file = dbMap[cc]
+        // Prefer a manually downloaded database. The bundled copy also works on first start.
+        val file = dbMap[cc] ?: if (cc == "vn") VietnamDatabase.unpack(service) else null
         if (file == null) {
             Log.i(TAG, "No local speed DB for country: $cc")
             service.logExternal("Local DB: no speed DB for country $cc")
@@ -222,7 +223,8 @@ class LocalSpeedDbManager(private val service: DrivingService) {
 
                 } while (c.moveToNext())
 
-                if (bestSpeed > 0) {
+                // Squared degrees. Reject distant roads inside large bounding boxes (~20 m).
+                if (bestSpeed > 0 && bestDist <= 0.00018 * 0.00018) {
                     service.logExternal("Local DB: HIT → speed=$bestSpeed at ($lat,$lon)")
                     bestSpeed
                 } else {

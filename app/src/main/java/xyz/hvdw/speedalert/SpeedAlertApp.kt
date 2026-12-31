@@ -17,7 +17,7 @@ class SpeedAlertApp : Application() {
                 return
             }
 
-            val destDir = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert")
+            val destDir = File("/storage/emulated/0/Android/media/xyz.hvdw.speedalert.vn")
             if (!destDir.exists() && !destDir.mkdirs()) {
                 throw IllegalStateException("Failed to create directory: ${destDir.absolutePath}")
             }
