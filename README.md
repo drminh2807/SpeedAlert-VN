@@ -1,6 +1,6 @@
 # Cảnh báo tốc độ
 
-**[Tải APK v2.9.1-vn.5 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.5/xyz.hvdw.speedalert.vn.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
+**[Tải APK v2.9.1-vn.6 (6,9 MB)](https://github.com/drminh2807/SpeedAlert-VN/releases/download/v2.9.1-vn.6/xyz.hvdw.speedalert.vn.apk)** · [Bản phát hành mới nhất](https://github.com/drminh2807/SpeedAlert-VN/releases/latest)
 
 Cảnh báo tốc độ hiển thị **giới hạn tốc độ của đoạn đường và tốc độ GPS của xe** trên một biển báo nổi khi bạn dùng ứng dụng dẫn đường. Bạn có thể tra cứu giới hạn tốc độ tại Việt Nam ngay cả khi mất mạng. Dữ liệu đã có trong APK, không cần tải bản đồ hay nhập khóa API.
 
@@ -61,6 +61,8 @@ python3 tools/check_vn.py app/build/outputs/apk/debug/app-debug.apk
 APK được tạo tại `app/build/outputs/apk/debug/app-debug.apk`. Lệnh Python kiểm tra cơ sở dữ liệu và đối chiếu tệp trong APK với bản đi kèm mã nguồn.
 
 ## Dữ liệu và giấy phép
+
+- Biểu tượng được vẽ lại theo [biển P.127–60 Việt Nam](https://commons.wikimedia.org/wiki/File:Vietnam_road_sign_P127-60.svg) trên Wikimedia Commons (Chính phủ Việt Nam, Fry1989 và มองโกเลีย๔๔). Bản vẽ cho Android có thêm phiên bản đơn sắc. Các biểu tượng này dùng giấy phép [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 - Mã nguồn giữ [giấy phép MIT](LICENSE) của HvdWolf.
 - Tệp `app/src/main/assets/vn.sqlite` là bản giải nén nguyên trạng từ [SpeedAlert_Databases của HvdWolf, asia-202612](https://github.com/hvdwolf/SpeedAlert_Databases/releases/tag/asia-202612), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

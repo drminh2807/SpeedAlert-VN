@@ -1,3 +1,7 @@
+## Cảnh báo tốc độ 2.9.1-vn.6
+
+- Chỉnh nét số 6, số 0, khoảng cách giữa hai số và độ dày viền đỏ của biểu tượng theo mẫu biển P.127 Việt Nam.
+
 ## Cảnh báo tốc độ 2.9.1-vn.5
 
 - Đổi biểu tượng ứng dụng và thông báo thành biển giới hạn tốc độ 60. Biển nổi vẫn hiển thị giới hạn theo đoạn đường.
